@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="気仙沼星空観望会 月齢チェッカー - 任意の日付の月齢を確認できます">
+    <meta property="og:title" content="気仙沼星空観望会 月齢チェッカー">
+    <meta property="og:description" content="任意の日付の月齢とその見え方をチェックできます">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flint8777.github.io/TEST_KesenNuma-StarryNight/moon-phase/">
+    <meta property="og:image" content="../Images/OGP-image.png">
+    <link rel="icon" href="../Images/シンボルマーク.png">
+    <link rel="manifest" href="../manifest.json">
+    <title>気仙沼星空観望会 - 月齢チェッカー</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="moon-data.js"></script>
+    <script src="moon-visual.js"></script>
+    <script src="script.js"></script>
+    <style>
+        :root {
+            --light: #ffd700;
+            /* 月の明るい部分（黄色） */
+            --shadow: #000000;
+            /* 月の暗い部分（黒） */
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 0.5rem 0;
+        }
+
+        header h1 {
+            margin: 0.25rem 0;
+            font-size: 1.75rem;
+        }
+
+        .header-subtitle {
+            margin: 0.25rem 0;
+            font-size: 1rem;
+        }
+
+        .logo-container {
+            margin-bottom: 0.25rem;
+        }
+
+        .logo {
+            height: 40px;
+            width: auto;
+        }
+
+        #date-selection {
+            margin: 0.5rem 0;
+        }
+
+        #date-selection h2 {
+            margin: 0.25rem 0;
+            font-size: 1.2rem;
+        }
+
+        .date-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: flex-end;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .date-input {
+            width: 100px;
+            padding: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .primary-button {
+            padding: 0.3rem 1rem;
+            font-size: 1rem;
+        }
+
+        .svg-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 0.5rem auto;
+            max-width: 400px;
+            padding: 0 1rem;
+        }
+
+        #moonSvg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            aspect-ratio: 1;
+        }
+
+        .moon-visualization {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        #result-title,
+        #moon-phase-name {
+            margin: 0.25rem 0;
+            font-size: 1.4rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .moon-details {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 0.5rem;
+        }
+
+        footer {
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* 1920x1080向けの最適化 */
+        @media screen and (min-width: 1920px) and (min-height: 1080px) {
+            body {
+                justify-content: space-between;
+            }
+
+            main {
+                justify-content: center;
+            }
+
+            .svg-wrap {
+                margin: 2rem auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="../Images/観望会ロゴタイプ_黒.png" alt="気仙沼星空観望会 ロゴ" class="logo">
+        </div>
+        <h1>月齢キーホルダーづくり</h1>
+        <p class="header-subtitle">あの日の月をつかまえよう</p>
+    </header>
+
+    <main>
+        <section id="date-selection">
+            <h2>思い出の年月日は？</h2>
+            <div class="date-inputs">
+                <div class="form-group">
+                    <label for="year">年</label>
+                    <input type="number" id="year" name="year" min="1900" max="2100" value="2025" class="date-input">
+                </div>
+                <div class="form-group">
+                    <label for="month">月</label>
+                    <input type="number" id="month" name="month" min="1" max="12" value="9" class="date-input">
+                </div>
+                <div class="form-group">
+                    <label for="day">日</label>
+                    <input type="number" id="day" name="day" min="1" max="31" value="11" class="date-input">
+                </div>
+                <button id="check-moon" class="primary-button">月齢を確認</button>
+            </div>
+        </section>
+
+        <section id="moon-result" style="display: none;">
+            <h2 id="result-title">2025年9月11日の月</h2>
+            <div class="moon-details">
+                <div class="moon-visualization">
+                    <div class="svg-wrap">
+                        <svg id="moonSvg" viewBox="-270 -270 540 540" aria-label="月の満ち欠け"></svg>
+                    </div>
+                    <p id="moon-phase-name">月齢: 18.2</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>©2025 気仙沼星空観望会実行委員会</p>
+        <div class="footer-links">
+            <a href="../index.html">予約システムに戻る</a>
+        </div>
+    </footer>
+</body>
+
+</html>
