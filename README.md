@@ -31,6 +31,12 @@
 - `moon-visual.js`: 月の満ち欠け表示用のSVG描画ロジック
 - `script.js`: UIとデータの連携を行うメインスクリプト
 
+### 画像ファイル
+
+- `images/logo-black.png`: 気仙沼星空観望会ロゴタイプ（黒）
+- `images/symbol-mark.png`: シンボルマーク（ファビコン）
+- `images/OGP-image.png`: OGP画像（SNSシェア用）
+
 ## 使用方法
 
 1. 年（1900-2100）、月（1-12）、日（1-31）を入力
