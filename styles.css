@@ -84,8 +84,10 @@ body {
 .header-logo {
     max-height: 80px;
     width: auto;
+    max-width: 90vw;
     margin: 1rem 0;
     filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+    display: block;
 }
 
 .header-fallback {
@@ -93,6 +95,22 @@ body {
     font-weight: 600;
     color: var(--text-light);
     display: none;
+}
+
+@media (max-width: 768px) {
+    .header-logo {
+        max-height: 56px;
+        max-width: 70vw;
+        margin: 0.5rem auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo {
+        max-height: 40px;
+        max-width: 60vw;
+        margin: 0.3rem auto;
+    }
 }
 
 /* === カード共通スタイル === */
