@@ -1,9 +1,10 @@
 // 月の満ち欠けを描画するための定数と関数
 const NPTS = 240;         // 輪郭サンプル点数（滑らかさ）
+const SYNODIC_MONTH_VISUAL = 29.530588853; // 平均朔望月長（日）
 
 function buildPath(age, isWaxing = true) {
     // 月齢から位相角を計算（近似）
-    const phi = (age * 2 * Math.PI) / SYNODIC_MONTH;
+    const phi = (age * 2 * Math.PI) / SYNODIC_MONTH_VISUAL;
     const c = Math.cos(phi);                         // cosφ
     const waxing = isWaxing;                        // 上弦/下弦の判定を外部から受け取る
 
@@ -68,18 +69,22 @@ function updateMoonVisual(svg, age, isWaxing = true) {
     }
 
     try {
+        // CSS変数から色を取得（フォールバック付き）
+        const lightColor = getComputedStyle(document.documentElement).getPropertyValue('--light')?.trim() || '#ffd700';
+        const shadowColor = getComputedStyle(document.documentElement).getPropertyValue('--shadow')?.trim() || '#000000';
+
         // 背景の丸（影）
         const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         bg.setAttribute('cx', 0);
         bg.setAttribute('cy', 0);
         bg.setAttribute('r', R);
-        bg.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--shadow').trim());
+        bg.setAttribute('fill', shadowColor);
         svg.appendChild(bg);
 
         // 明るい部分
         const lit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         lit.setAttribute('d', d);
-        lit.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--light').trim());
+        lit.setAttribute('fill', lightColor);
         svg.appendChild(lit);
 
         // 外枠
@@ -93,7 +98,7 @@ function updateMoonVisual(svg, age, isWaxing = true) {
         svg.appendChild(rim);
         console.log('SVG elements created successfully');
 
-        return { phi, waxing };
+        return { phi: (age * 2 * Math.PI) / SYNODIC_MONTH, waxing: isWaxing };
     } catch (error) {
         console.error('SVG creation error:', error);
         return null;

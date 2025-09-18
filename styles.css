@@ -1,21 +1,31 @@
-/* 全体のスタイル */
-:root {
-    --primary-color: #1a237e;
-    --secondary-color: #0d47a1;
-    --accent-color: #4fc3f7;
-    --text-color: #333;
-    --bg-color: #f5f5f5;
-    --card-bg: #ffffff;
-    --border-color: #e0e0e0;
-    --success-color: #4caf50;
-    --error-color: #f44336;
-    --disabled-color: #9e9e9e;
-    --hover-color: #e3f2fd;
+/* === 気仙沼星空観望会 - 月齢チェッカー スタイル === */
 
-    /* 月の相の色 */
-    --moon-light: #ffd700;
+/* === 基本設定 === */
+:root {
+    /* カラーパレット */
+    --primary-color: #4a90e2;
+    --secondary-color: #f39c12;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --error-color: #e74c3c;
+    --dark-blue: #2c3e50;
+    --light-blue: #ecf0f1;
+    --text-dark: #2c3e50;
+    --text-light: #ffffff;
+    --background: #f8f9fa;
+    --card-background: #ffffff;
+    --border-color: #e0e6ed;
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.2);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* 月の色定数 */
+    --light: #ffd700;
     /* 月の明るい部分（黄色） */
-    --moon-dark: #000000;
+    --shadow: #000000;
     /* 月の暗い部分（黒） */
 }
 
@@ -26,333 +36,191 @@
 }
 
 body {
-    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
     line-height: 1.6;
-    color: var(--text-color);
-    background-color: var(--bg-color);
+    font-size: 16px;
+    overflow-x: hidden;
 }
 
-a {
-    color: var(--secondary-color);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-h1,
-h2,
-h3,
-h4 {
-    margin-bottom: 1rem;
-    color: var(--primary-color);
-}
-
-/* ヘッダースタイル */
-header {
-    background-color: var(--card-bg);
-    padding: 2rem 1rem;
-    text-align: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
-}
-
-.logo-container {
-    margin-bottom: 1rem;
-}
-
-.logo {
-    max-width: 300px;
-    height: auto;
-}
-
-.header-subtitle {
-    font-size: 1.1rem;
-    color: var(--secondary-color);
-    margin-top: 0.5rem;
-}
-
-/* メインコンテンツ */
-main {
-    max-width: 1000px;
+/* === コンテナ === */
+.container {
+    max-width: 900px;
     margin: 0 auto;
-    padding: 0 1rem 2rem;
+    padding: 2rem 1rem;
+    min-height: 100vh;
 }
 
-section {
-    background-color: var(--card-bg);
-    border-radius: 8px;
-    padding: 1.5rem;
+/* === ヘッダー === */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-light);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0.5rem 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0.5rem 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.header-logo {
+    max-height: 80px;
+    width: auto;
+    margin: 1rem 0;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.header-fallback {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    display: none;
+}
+
+/* === カード共通スタイル === */
+.info-card,
+.date-input-card,
+.result-card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
     margin-bottom: 2rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    overflow: hidden;
 }
 
-/* 日付選択 */
-.date-inputs {
+.info-card:hover,
+.date-input-card:hover,
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.info-card {
+    padding: 2rem;
+    text-align: center;
+    border-left: 4px solid var(--primary-color);
+}
+
+.form-title-card h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.form-title-card p {
+    color: var(--text-dark);
+    opacity: 0.8;
+}
+
+/* === 日付入力カード === */
+.date-input-card {
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.input-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    align-items: flex-end;
-    margin-top: 1rem;
+    gap: 1.5rem;
     justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 2rem;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    min-width: 80px;
-    margin-bottom: 1rem;
+    min-width: 120px;
 }
 
-label {
+.form-group label {
+    font-weight: 600;
+    color: var(--text-dark);
     margin-bottom: 0.5rem;
-    font-weight: bold;
-    text-align: center;
-}
-
-select,
-.date-input {
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    font-size: 1.2rem;
-    background-color: white;
-    text-align: center;
-    width: 100%;
-}
-
-input[type="number"].date-input {
-    -webkit-appearance: textfield;
-    -moz-appearance: textfield;
-    appearance: textfield;
-    width: 80px;
-}
-
-input[type="number"].date-input::-webkit-outer-spin-button,
-input[type="number"].date-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* ボタン */
-.primary-button,
-.secondary-button {
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 4px;
     font-size: 1rem;
-    font-weight: bold;
+}
+
+.form-control {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: var(--transition);
+    background: var(--card-background);
+    color: var(--text-dark);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-control::placeholder {
+    color: #999;
+    opacity: 0.7;
+}
+
+/* === ボタンスタイル === */
+.nav-btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.primary-button {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
-.primary-button:hover {
-    background-color: var(--primary-color);
-}
-
-.secondary-button {
-    background-color: transparent;
-    color: var(--secondary-color);
-    border: 2px solid var(--secondary-color);
-}
-
-.secondary-button:hover {
-    background-color: var(--hover-color);
-}
-
-/* カレンダー */
-#calendar-container {
-    overflow-x: auto;
-    margin-top: 1rem;
-}
-
-.calendar {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1rem;
-}
-
-.calendar th,
-.calendar td {
-    border: 1px solid var(--border-color);
-    padding: 10px;
-    text-align: center;
-}
-
-.calendar th {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
-.calendar td {
-    position: relative;
-    height: 80px;
-    vertical-align: top;
-}
-
-.day-number {
-    font-weight: bold;
-    margin-bottom: 5px;
-    display: block;
-}
-
-.moon-age {
-    font-size: 0.9rem;
-    display: block;
-}
-
-/* 月の相の視覚化 */
-.moon-phases-legend {
-    display: flex;
-    flex-wrap: wrap;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    margin: 2rem auto;
-}
-
-.phase-item {
-    text-align: center;
-    width: 100px;
-}
-
-.phase-visual {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    margin: 0 auto 0.8rem;
-    background-color: #f0f0f0;
+    gap: 0.5rem;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
-.phase-item p {
-    font-size: 0.9rem;
-    line-height: 1.4;
+.nav-btn.submit {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #357abd 100%);
+    color: var(--text-light);
+    box-shadow: var(--shadow-light);
 }
 
-/* 月の相の色とスタイル */
-.phase-visual {
-    position: relative;
+.nav-btn.submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    background: linear-gradient(135deg, #357abd 0%, var(--primary-color) 100%);
 }
 
-.phase-visual::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 50%;
+.nav-btn.submit:active {
+    transform: translateY(0);
 }
 
-.new-moon {
-    background-color: var(--moon-dark);
-}
-
-.waxing-crescent {
-    background-color: var(--moon-light);
-}
-
-.phase-visual {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background-color: var(--moon-dark);
-    overflow: hidden;
-}
-
-.new-moon {
-    background-color: var(--moon-dark);
-}
-
-.waxing-crescent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 100% 50%;
-    transform: rotate(-15deg);
-}
-
-.first-quarter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    background-color: var(--moon-light);
-}
-
-.waxing-gibbous::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 100% 50%;
-    transform: rotate(45deg);
-}
-
-.full-moon {
-    background-color: var(--moon-light);
-}
-
-.waning-gibbous::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 0% 50%;
-    transform: rotate(-45deg);
-}
-
-.last-quarter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background-color: var(--moon-light);
-}
-
-.waning-crescent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 0% 50%;
-    transform: rotate(15deg);
-}
-
-/* 結果表示スタイル */
+/* === 結果表示セクション === */
 #moon-result {
-    text-align: center;
-    transition: all 0.3s ease;
+    transition: var(--transition);
 }
 
 #moon-result.hidden {
@@ -363,251 +231,129 @@ input[type="number"].date-input::-webkit-inner-spin-button {
     padding: 0;
 }
 
-#result-title {
-    margin: 1rem 0 2rem;
-    font-size: 1.8rem;
-}
-
-/* 月の詳細情報 */
-.hidden {
-    display: none;
-}
-
-.moon-details {
+.result-cards {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    margin: 2rem auto;
-    align-items: center;
     justify-content: center;
+    gap: 2rem;
+}
+
+.result-card {
+    padding: 2rem;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+.result-card h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* === 月の可視化カード === */
+.moon-visual-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-light);
+}
+
+.moon-visual-card h3 {
+    color: var(--text-light);
 }
 
 .moon-visualization {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.svg-wrap {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
+#moonSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* === 月齢表示エリア === */
+.moon-age-display {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
     text-align: center;
 }
 
-#moon-phase-visual {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    margin: 0 auto 1rem;
-    background-color: #f0f0f0;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
-    border: 2px solid #ccc;
-}
-
-/* 月の満ち欠けの表現 */
-#moon-phase-visual {
-    position: relative;
-}
-
-#moon-phase-visual::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 50%;
-}
-
-#moon-phase-visual.new-moon {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waxing-crescent {
-    background-color: var(--moon-light);
-}
-
-#moon-phase-visual {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background-color: var(--moon-dark);
-    overflow: hidden;
-}
-
-#moon-phase-visual.new-moon {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waxing-crescent {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waxing-crescent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 100% 50%;
-    transform: rotate(-15deg);
-}
-
-#moon-phase-visual.first-quarter {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.first-quarter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    background-color: var(--moon-light);
-}
-
-#moon-phase-visual.waxing-gibbous {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waxing-gibbous::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 100% 50%;
-    transform: rotate(45deg);
-}
-
-#moon-phase-visual.full-moon {
-    background-color: var(--moon-light);
-}
-
-#moon-phase-visual.waning-gibbous {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waning-gibbous::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 0% 50%;
-    transform: rotate(-45deg);
-}
-
-#moon-phase-visual.last-quarter {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.last-quarter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 50%;
-    height: 100%;
-    background-color: var(--moon-light);
-}
-
-#moon-phase-visual.waning-crescent {
-    background-color: var(--moon-dark);
-}
-
-#moon-phase-visual.waning-crescent::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background-color: var(--moon-light);
-    border-radius: 50%;
-    transform-origin: 0% 50%;
-    transform: rotate(15deg);
-}
-
-.moon-data {
-    padding: 1.5rem;
-    background-color: var(--hover-color);
-    border-radius: 8px;
-    min-width: 250px;
-}
-
-.moon-data p {
-    margin-bottom: 0.8rem;
+.moon-age-display p {
+    margin: 0.5rem 0;
     font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 500;
 }
 
-.observation-tips {
-    margin: 1rem auto 2rem;
-    padding: 1.5rem;
-    background-color: var(--hover-color);
-    border-radius: 8px;
-    border-left: 4px solid var(--secondary-color);
-    max-width: 800px;
+.moon-age-display .moon-age {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffeb3b;
 }
 
-/* イベント情報 */
-.event-card {
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-top: 1rem;
+/* === hiddenクラス === */
+.hidden {
+    display: none !important;
 }
 
-.event-date {
-    color: var(--secondary-color);
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-}
-
-.event-description {
-    margin-bottom: 1rem;
-}
-
-/* フッター */
-footer {
-    background-color: var(--card-bg);
-    padding: 2rem 1rem;
-    text-align: center;
-    border-top: 1px solid var(--border-color);
-    margin-top: 2rem;
-}
-
-.footer-links {
-    margin-top: 1rem;
-}
-
-.footer-links a {
-    margin: 0 1rem;
-}
-
-/* レスポンシブデザイン */
+/* === レスポンシブデザイン === */
 @media (max-width: 768px) {
-    .date-inputs {
+    .container {
+        padding: 1rem 0.5rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .header h2 {
+        font-size: 1.4rem;
+    }
+
+    .input-group {
         flex-direction: column;
         align-items: stretch;
     }
 
     .form-group {
+        min-width: auto;
+    }
+
+    .result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card,
+    .date-input-card,
+    .result-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .nav-btn {
+        padding: 1rem 1.5rem;
         width: 100%;
     }
 
-    .moon-details {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .legend {
-        flex-direction: column;
-        gap: 0.5rem;
+    .svg-wrap {
+        width: 150px;
+        height: 150px;
     }
 }
