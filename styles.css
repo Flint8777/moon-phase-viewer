@@ -85,9 +85,11 @@ body {
     max-height: 80px;
     width: auto;
     max-width: 90vw;
-    margin: 1rem 0;
+    margin: 1rem auto;
     filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
     display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .header-fallback {
