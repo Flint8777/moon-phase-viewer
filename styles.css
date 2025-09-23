@@ -1,59 +1,109 @@
-/* === 気仙沼星空観望会 - 月齢チェッカー スタイル === */
+/**
+ * 気仙沼星空観望会 月齢チェッカー - スタイルシート
+ * 
+ * レスポンシブ対応の月相表示アプリケーション向けCSS
+ * モダンなUIデザインと天文テーマのビジュアルを実現
+ * 
+ * @author 気仙沼星空観望会実行委員会
+ * @version 1.0.0
+ */
 
-/* === 基本設定 === */
+/* === CSS変数定義 === */
 :root {
-    /* カラーパレット */
+    /* メインカラーパレット */
     --primary-color: #4a90e2;
+    /* メインブルー */
     --secondary-color: #f39c12;
+    /* アクセントオレンジ */
     --accent-color: #e74c3c;
+    /* 警告レッド */
     --success-color: #27ae60;
-    --warning-color: #f39c12;
-    --error-color: #e74c3c;
+    /* 成功グリーン */
     --dark-blue: #2c3e50;
+    /* ダークブルー */
     --light-blue: #ecf0f1;
+    /* ライトブルー */
+
+    /* テキストカラー */
     --text-dark: #2c3e50;
+    /* 主要テキスト */
     --text-light: #ffffff;
-    --background: #f8f9fa;
-    --card-background: #ffffff;
+    /* 明色テキスト */
+    --text-muted: #6c757d;
+    /* 補助テキスト */
+
+    /* 背景色 */
+    --background-primary: #f8f9fa;
+    /* メイン背景 */
+    --background-card: #ffffff;
+    /* カード背景 */
+    --background-overlay: rgba(255, 255, 255, 0.1);
+    /* オーバーレイ */
+
+    /* ボーダーとシャドウ */
     --border-color: #e0e6ed;
+    --border-radius: 12px;
     --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
     --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
     --shadow-heavy: 0 8px 30px rgba(0, 0, 0, 0.2);
-    --border-radius: 12px;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-    /* 月の色定数 */
+    /* アニメーション */
+    --transition-fast: all 0.2s ease;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* 月相表示カラー */
     --light: #ffd700;
-    /* 月の明るい部分（黄色） */
+    /* 月の明るい部分 */
     --shadow: #000000;
-    /* 月の暗い部分（黒） */
+    /* 月の暗い部分 */
+    --moon-light: #ffd700;
+    /* 月の明るい部分 */
+    --moon-shadow: #000000;
+    /* 月の暗い部分 */
+
+    /* レイアウト */
+    --container-max-width: 900px;
+    --content-padding: 2rem;
+    --content-gap: 1.5rem;
+
+    /* フォントサイズ */
+    --font-size-xl: 2.5rem;
+    --font-size-lg: 1.8rem;
+    --font-size-md: 1.3rem;
+    --font-size-base: 1rem;
+    --font-size-sm: 0.875rem;
 }
 
-* {
+/* === グローバルリセット === */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* === ベース要素 === */
 body {
-    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     color: var(--text-dark);
     line-height: 1.6;
-    font-size: 16px;
+    font-size: var(--font-size-base);
     overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
-/* === コンテナ === */
+/* === レイアウトコンテナ === */
 .container {
-    max-width: 900px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 2rem 1rem;
+    padding: var(--content-padding) 1rem;
     min-height: 100vh;
 }
 
-/* === ヘッダー === */
+/* === ヘッダーセクション === */
 .header {
     text-align: center;
     margin-bottom: 3rem;
@@ -61,14 +111,15 @@ body {
 }
 
 .header h1 {
-    font-size: 2.5rem;
+    font-size: var(--font-size-xl);
     font-weight: 700;
     margin-bottom: 1rem;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
 }
 
 .header h2 {
-    font-size: 1.8rem;
+    font-size: var(--font-size-lg);
     font-weight: 600;
     margin: 0.5rem 0;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
@@ -81,6 +132,7 @@ body {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
+/* ロゴ表示 */
 .header-logo {
     max-height: 80px;
     width: auto;
@@ -88,8 +140,11 @@ body {
     margin: 1rem auto;
     filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    transition: var(--transition-smooth);
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
 }
 
 .header-fallback {
@@ -99,31 +154,15 @@ body {
     display: none;
 }
 
-@media (max-width: 768px) {
-    .header-logo {
-        max-height: 56px;
-        max-width: 70vw;
-        margin: 0.5rem auto;
-    }
-}
-
-@media (max-width: 480px) {
-    .header-logo {
-        max-height: 40px;
-        max-width: 60vw;
-        margin: 0.3rem auto;
-    }
-}
-
 /* === カード共通スタイル === */
 .info-card,
 .date-input-card,
 .result-card {
-    background: var(--card-background);
+    background: var(--background-card);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow-medium);
-    margin-bottom: 2rem;
-    transition: var(--transition);
+    margin-bottom: var(--content-padding);
+    transition: var(--transition-smooth);
     overflow: hidden;
 }
 
@@ -134,15 +173,16 @@ body {
     box-shadow: var(--shadow-heavy);
 }
 
+/* 情報カード */
 .info-card {
-    padding: 2rem;
+    padding: var(--content-padding);
     text-align: center;
     border-left: 4px solid var(--primary-color);
 }
 
 .form-title-card h2 {
     color: var(--primary-color);
-    font-size: 1.5rem;
+    font-size: var(--font-size-md);
     margin-bottom: 1rem;
     font-weight: 600;
 }
@@ -150,45 +190,50 @@ body {
 .form-title-card p {
     color: var(--text-dark);
     opacity: 0.8;
+    line-height: 1.5;
 }
 
-/* === 日付入力カード === */
+/* 日付入力カード */
 .date-input-card {
-    padding: 2rem;
+    padding: var(--content-padding);
     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 }
 
+/* === フォーム要素 === */
 .input-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: var(--content-gap);
     justify-content: center;
     align-items: flex-end;
-    margin-bottom: 2rem;
+    margin-bottom: var(--content-padding);
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
     min-width: 120px;
+    flex: 1;
+    max-width: 200px;
 }
 
 .form-group label {
     font-weight: 600;
     color: var(--text-dark);
     margin-bottom: 0.5rem;
-    font-size: 1rem;
+    font-size: var(--font-size-base);
 }
 
 .form-control {
     padding: 0.75rem 1rem;
     border: 2px solid var(--border-color);
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: var(--font-size-base);
     font-family: inherit;
-    transition: var(--transition);
-    background: var(--card-background);
+    transition: var(--transition-smooth);
+    background: var(--background-card);
     color: var(--text-dark);
+    width: 100%;
 }
 
 .form-control:focus {
@@ -199,8 +244,12 @@ body {
 }
 
 .form-control::placeholder {
-    color: #999;
+    color: var(--text-muted);
     opacity: 0.7;
+}
+
+.form-control:invalid {
+    border-color: var(--accent-color);
 }
 
 /* === ボタンスタイル === */
@@ -208,11 +257,11 @@ body {
     padding: 0.75rem 2rem;
     border: none;
     border-radius: 8px;
-    font-size: 1rem;
+    font-size: var(--font-size-base);
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--transition-smooth);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -220,6 +269,7 @@ body {
     gap: 0.5rem;
     position: relative;
     overflow: hidden;
+    min-width: 150px;
 }
 
 .nav-btn.submit {
@@ -236,11 +286,23 @@ body {
 
 .nav-btn.submit:active {
     transform: translateY(0);
+    transition: var(--transition-fast);
+}
+
+.nav-btn.submit:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+}
+
+.nav-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
 }
 
 /* === 結果表示セクション === */
 #moon-result {
-    transition: var(--transition);
+    transition: var(--transition-smooth);
 }
 
 #moon-result.hidden {
@@ -254,27 +316,28 @@ body {
 .result-cards {
     display: flex;
     justify-content: center;
-    gap: 2rem;
+    gap: var(--content-padding);
 }
 
 .result-card {
-    padding: 2rem;
+    padding: var(--content-padding);
     text-align: center;
-    max-width: 900px;
+    max-width: 100%;
     width: 100%;
 }
 
 .result-card h3 {
     color: var(--primary-color);
-    font-size: 1.3rem;
+    font-size: var(--font-size-md);
     margin-bottom: 1.5rem;
     font-weight: 600;
 }
 
-/* === 月の可視化カード === */
+/* === 月相可視化カード === */
 .moon-visual-card {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: var(--text-light);
+    border: none;
 }
 
 .moon-visual-card h3 {
@@ -285,6 +348,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 1rem;
 }
 
 .svg-wrap {
@@ -292,22 +356,29 @@ body {
     height: 200px;
     margin: 0 auto;
     border-radius: 50%;
+    transition: var(--transition-smooth);
+}
+
+.svg-wrap:hover {
+    transform: scale(1.05);
 }
 
 #moonSvg {
     width: 100%;
     height: 100%;
     display: block;
+    border-radius: 50%;
 }
 
 /* === 月齢表示エリア === */
 .moon-age-display {
     margin-top: 1rem;
     padding: 1rem;
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--background-overlay);
     border-radius: 8px;
     backdrop-filter: blur(10px);
     text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .moon-age-display p {
@@ -318,28 +389,41 @@ body {
 }
 
 .moon-age-display .moon-age {
-    font-size: 1.3rem;
+    font-size: var(--font-size-md);
     font-weight: 600;
     color: #ffeb3b;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-/* === hiddenクラス === */
+/* === ユーティリティクラス === */
 .hidden {
     display: none !important;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* === レスポンシブデザイン === */
+
+/* タブレット向け */
 @media (max-width: 768px) {
+    :root {
+        --content-padding: 1.5rem;
+        --font-size-xl: 2rem;
+        --font-size-lg: 1.4rem;
+    }
+
     .container {
         padding: 1rem 0.5rem;
-    }
-
-    .header h1 {
-        font-size: 2rem;
-    }
-
-    .header h2 {
-        font-size: 1.4rem;
     }
 
     .input-group {
@@ -349,31 +433,68 @@ body {
 
     .form-group {
         min-width: auto;
+        max-width: none;
     }
 
     .result-cards {
-        grid-template-columns: 1fr;
+        flex-direction: column;
     }
 
-    .info-card,
-    .date-input-card,
-    .result-card {
-        padding: 1.5rem;
+    .header-logo {
+        max-height: 56px;
+        max-width: 70vw;
+        margin: 0.5rem auto;
     }
 }
 
+/* スマートフォン向け */
 @media (max-width: 480px) {
-    .header h1 {
-        font-size: 1.8rem;
+    :root {
+        --content-padding: 1rem;
+        --font-size-xl: 1.8rem;
+        --font-size-lg: 1.2rem;
     }
 
     .nav-btn {
         padding: 1rem 1.5rem;
         width: 100%;
+        min-width: auto;
     }
 
     .svg-wrap {
         width: 150px;
         height: 150px;
+    }
+
+    .header-logo {
+        max-height: 40px;
+        max-width: 60vw;
+        margin: 0.3rem auto;
+    }
+
+    .moon-age-display {
+        padding: 0.75rem;
+    }
+}
+
+/* ハイコントラストモード対応 */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-muted: #000000;
+    }
+
+    .form-control {
+        border-width: 3px;
+    }
+}
+
+/* モーション削減設定 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

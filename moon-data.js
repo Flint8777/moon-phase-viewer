@@ -1,141 +1,181 @@
 /**
- * 月齢データ
- * Pythonのephem.Moonの計算ロジックを参考に実装
+ * 月齢計算モジュール
+ * 
+ * 天文学的計算に基づいて月齢と月相を算出します。
+ * Pythonのephem.Moonライブラリの計算ロジックを参考に実装。
+ * 
+ * @author 気仙沼星空観望会実行委員会
+ * @version 1.0.0
  */
 
-// 平均朔望月長（日）
-const SYNODIC_MONTH = 29.530588853;
+// === 定数定義 ===
+const ASTRONOMICAL_CONSTANTS = {
+    /** 平均朔望月長（日） */
+    SYNODIC_MONTH: 29.530588853,
 
-// 定数
-const RAD_TO_DEG = 180 / Math.PI;
-const DEG_TO_RAD = Math.PI / 180;
+    /** J2000.0エポック（ユリウス日） */
+    J2000_EPOCH: 2451545.0,
+
+    /** 角度変換定数 */
+    RAD_TO_DEG: 180 / Math.PI,
+    DEG_TO_RAD: Math.PI / 180,
+
+    /** 計算基準時刻（日本時間19:00 = UTC 10:00） */
+    CALCULATION_HOUR_UTC: 10
+};
 
 /**
- * 太陽の黄経を計算（簡易版）
+ * 太陽の黄経を計算（VSOP87理論の簡易版）
+ * 
  * @param {Date} date - UTC日時
  * @returns {number} 太陽の黄経（ラジアン）
  */
-function getSunLongitude(date) {
-    // J2000.0からの経過日数
-    const jd = getJulianDate(date);
-    const t = (jd - 2451545.0) / 36525;  // 世紀数
+function calculateSunLongitude(date) {
+    const jd = convertToJulianDate(date);
+    const centuries = (jd - ASTRONOMICAL_CONSTANTS.J2000_EPOCH) / 36525;
 
     // 平均黄経（度）
-    const L = 280.46646 + 36000.76983 * t + 0.0003032 * t * t;
+    const meanLongitude = 280.46646 + 36000.76983 * centuries + 0.0003032 * centuries * centuries;
 
     // 平均近点角（度）
-    const M = 357.52911 + 35999.05029 * t - 0.0001537 * t * t;
+    const meanAnomaly = 357.52911 + 35999.05029 * centuries - 0.0001537 * centuries * centuries;
 
-    // 地心黄経（度）
-    const lambda = L + 1.914602 * Math.sin(M * DEG_TO_RAD)
-        + 0.019993 * Math.sin(2 * M * DEG_TO_RAD)
-        + 0.000289 * Math.sin(3 * M * DEG_TO_RAD);
+    // 地心黄経の計算（主要項のみ）
+    const geocentricLongitude = meanLongitude
+        + 1.914602 * Math.sin(meanAnomaly * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD)
+        + 0.019993 * Math.sin(2 * meanAnomaly * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD)
+        + 0.000289 * Math.sin(3 * meanAnomaly * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD);
 
-    return lambda * DEG_TO_RAD;
+    return geocentricLongitude * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD;
 }
 
 /**
- * 月の黄経を計算（簡易版）
+ * 月の黄経を計算（ELP2000理論の簡易版）
+ * 
  * @param {Date} date - UTC日時
  * @returns {number} 月の黄経（ラジアン）
  */
-function getMoonLongitude(date) {
-    // J2000.0からの経過日数
-    const jd = getJulianDate(date);
-    const t = (jd - 2451545.0) / 36525;  // 世紀数
+function calculateMoonLongitude(date) {
+    const jd = convertToJulianDate(date);
+    const centuries = (jd - ASTRONOMICAL_CONSTANTS.J2000_EPOCH) / 36525;
 
-    // 平均黄経（度）
-    const Lp = 218.3164477 + 481267.88123421 * t
-        - 0.0015786 * t * t
-        + t * t * t / 538841
-        - t * t * t * t / 65194000;
+    // 月の平均黄経（度）
+    const meanLongitude = 218.3164477 + 481267.88123421 * centuries
+        - 0.0015786 * centuries * centuries
+        + centuries * centuries * centuries / 538841
+        - centuries * centuries * centuries * centuries / 65194000;
 
-    // 平均近点角（度）
-    const M = 357.52911 + 35999.05029 * t - 0.0001537 * t * t;
-    const Mp = 134.96340251 + 477198.867398 * t
-        + 0.008997 * t * t
-        + t * t * t / 69699
-        - t * t * t * t / 14712000;
+    // 太陽の平均近点角（度）
+    const sunMeanAnomaly = 357.52911 + 35999.05029 * centuries - 0.0001537 * centuries * centuries;
 
-    // 離角（度）
-    const D = 297.85036 + 445267.111480 * t
-        - 0.0019142 * t * t
-        + t * t * t / 189474;
+    // 月の平均近点角（度）
+    const moonMeanAnomaly = 134.96340251 + 477198.867398 * centuries
+        + 0.008997 * centuries * centuries
+        + centuries * centuries * centuries / 69699
+        - centuries * centuries * centuries * centuries / 14712000;
 
-    // 主要な摂動項
-    const lambda = Lp + 6.288889 * Math.sin(Mp * DEG_TO_RAD)
-        + 1.274018 * Math.sin((2 * D - Mp) * DEG_TO_RAD)
-        + 0.658309 * Math.sin(2 * D * DEG_TO_RAD)
-        + 0.213616 * Math.sin(2 * Mp * DEG_TO_RAD);
+    // 月と太陽の平均黄経差（度）
+    const meanElongation = 297.85036 + 445267.111480 * centuries
+        - 0.0019142 * centuries * centuries
+        + centuries * centuries * centuries / 189474;
 
-    return lambda * DEG_TO_RAD;
+    // 主要な摂動項を適用
+    const perturbedLongitude = meanLongitude
+        + 6.288889 * Math.sin(moonMeanAnomaly * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD)
+        + 1.274018 * Math.sin((2 * meanElongation - moonMeanAnomaly) * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD)
+        + 0.658309 * Math.sin(2 * meanElongation * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD)
+        + 0.213616 * Math.sin(2 * moonMeanAnomaly * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD);
+
+    return perturbedLongitude * ASTRONOMICAL_CONSTANTS.DEG_TO_RAD;
 }
 
 /**
- * ユリウス日を計算
+ * グレゴリオ暦からユリウス日への変換
+ * 
  * @param {Date} date - UTC日時
  * @returns {number} ユリウス日
  */
-function getJulianDate(date) {
-    const y = date.getUTCFullYear();
-    const m = date.getUTCMonth() + 1;
-    const d = date.getUTCDate();
-    const h = date.getUTCHours();
-    const min = date.getUTCMinutes();
-    const sec = date.getUTCSeconds();
+function convertToJulianDate(date) {
+    const year = date.getUTCFullYear();
+    const month = date.getUTCMonth() + 1;
+    const day = date.getUTCDate();
+    const hour = date.getUTCHours();
+    const minute = date.getUTCMinutes();
+    const second = date.getUTCSeconds();
 
-    const jd = 367 * y
-        - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4)
-        - Math.floor(3 * (Math.floor((y + (m - 9) / 7) / 100) + 1) / 4)
-        + Math.floor(275 * m / 9)
-        + d + 1721028.5
-        + h / 24.0
-        + min / 1440.0
-        + sec / 86400.0;
-    return jd;
+    // ユリウス日の計算式
+    const julianDay = 367 * year
+        - Math.floor(7 * (year + Math.floor((month + 9) / 12)) / 4)
+        - Math.floor(3 * (Math.floor((year + (month - 9) / 7) / 100) + 1) / 4)
+        + Math.floor(275 * month / 9)
+        + day + 1721028.5
+        + hour / 24.0
+        + minute / 1440.0
+        + second / 86400.0;
+
+    return julianDay;
 }
 
 /**
- * 月齢と関連情報を計算
- * @param {number} year - 西暦年
- * @param {number} month - 月(1-12)
- * @param {number} day - 日(1-31)
+ * 指定日付の月相情報を計算
+ * 
+ * @param {number} year - 西暦年（1900-2100）
+ * @param {number} month - 月（1-12）
+ * @param {number} day - 日（1-31）
  * @returns {Object} 月の状態情報
+ * @returns {number} returns.age - 月齢（日）
+ * @returns {number} returns.phase - 位相角（ラジアン）
+ * @returns {number} returns.illuminated - 照度率（0-1）
+ * @returns {boolean} returns.waxing - 上弦期かどうか
  */
 function getMoonState(year, month, day) {
-    // 日本時間の19時（UTC+9）を基準に
-    const date = new Date(Date.UTC(year, month - 1, day, 10, 0)); // JST 19:00 = UTC 10:00
-    console.log('計算開始:', date.toISOString());
+    // 計算基準時刻を作成（日本時間19:00 = UTC 10:00）
+    const calculationDate = new Date(Date.UTC(
+        year,
+        month - 1,
+        day,
+        ASTRONOMICAL_CONSTANTS.CALCULATION_HOUR_UTC,
+        0,
+        0
+    ));
+
+    console.log('月相計算開始:', {
+        inputDate: `${year}年${month}月${day}日 19:00 JST`,
+        utcDate: calculationDate.toISOString()
+    });
 
     // 太陽と月の黄経を計算
-    const sunLong = getSunLongitude(date);
-    const moonLong = getMoonLongitude(date);
+    const sunLongitude = calculateSunLongitude(calculationDate);
+    const moonLongitude = calculateMoonLongitude(calculationDate);
 
-    // 位相角を計算（月と太陽の黄経差）
-    let elongation = (moonLong - sunLong) % (2 * Math.PI);
-    if (elongation < 0) elongation += 2 * Math.PI;
+    // 月と太陽の黄経差から離角を計算
+    let elongation = (moonLongitude - sunLongitude) % (2 * Math.PI);
+    if (elongation < 0) {
+        elongation += 2 * Math.PI;
+    }
 
-    // 照度率を計算
-    const illuminated = (1 - Math.cos(elongation)) / 2;
+    // 照度率の計算（0-1の範囲）
+    const illuminationFraction = (1 - Math.cos(elongation)) / 2;
 
-    // 月が満ち欠けしているかの判定（離角が180度未満なら満ちている）
-    const waxing = elongation < Math.PI;
+    // 月相の判定（離角π未満で上弦期）
+    const isWaxing = elongation < Math.PI;
 
-    // 月齢を計算（位相角から近似）
-    const age = (elongation * SYNODIC_MONTH) / (2 * Math.PI);
+    // 月齢の計算（離角を朔望月で正規化）
+    const ageInDays = (elongation * ASTRONOMICAL_CONSTANTS.SYNODIC_MONTH) / (2 * Math.PI);
 
-    console.log('月の状態:', {
-        date: date.toISOString(),
-        age,
-        elongation: elongation * RAD_TO_DEG,
-        illuminated,
-        waxing
+    // 計算結果のログ出力
+    console.log('月相計算結果:', {
+        date: calculationDate.toISOString(),
+        ageInDays: ageInDays.toFixed(3),
+        elongationDegrees: (elongation * ASTRONOMICAL_CONSTANTS.RAD_TO_DEG).toFixed(1),
+        illuminationPercent: (illuminationFraction * 100).toFixed(1),
+        phase: isWaxing ? '上弦期' : '下弦期'
     });
 
     return {
-        age: age,              // 月齢（日）
-        phase: elongation,     // 位相角（ラジアン）
-        illuminated,           // 照度率（0-1）
-        waxing                 // true=上弦側（右が明）, false=下弦側（左が明）
+        age: ageInDays,
+        phase: elongation,
+        illuminated: illuminationFraction,
+        waxing: isWaxing
     };
 }
