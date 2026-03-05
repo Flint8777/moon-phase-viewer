@@ -105,7 +105,6 @@ function getJulianDate(date) {
 function getMoonState(year, month, day) {
     // 日本時間の19時（UTC+9）を基準に
     const date = new Date(Date.UTC(year, month - 1, day, 10, 0)); // JST 19:00 = UTC 10:00
-    console.log('計算開始:', date.toISOString());
 
     // 太陽と月の黄経を計算
     const sunLong = getSunLongitude(date);
@@ -123,14 +122,6 @@ function getMoonState(year, month, day) {
 
     // 月齢を計算（位相角から近似）
     const age = (elongation * SYNODIC_MONTH) / (2 * Math.PI);
-
-    console.log('月の状態:', {
-        date: date.toISOString(),
-        age,
-        elongation: elongation * RAD_TO_DEG,
-        illuminated,
-        waxing
-    });
 
     return {
         age: age,              // 月齢（日）

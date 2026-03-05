@@ -6,15 +6,12 @@
 // DOMロード完了時の初期化
 document.addEventListener('DOMContentLoaded', function () {
     try {
-        console.log('月齢チェッカー初期化中...');
-
         if (typeof getMoonState === 'undefined') {
             throw new Error('moon-data.js が読み込まれていません');
         }
         if (typeof updateMoonVisual === 'undefined') {
             throw new Error('moon-visual.js が読み込まれていません');
         }
-        console.log('必要な関数が正しく読み込まれました');
 
         // 今日の日付をデフォルトに設定
         const today = new Date();
@@ -44,15 +41,11 @@ document.addEventListener('DOMContentLoaded', function () {
  * 入力された日付の月齢を計算して表示
  */
 function checkMoonPhase() {
-    console.log('checkMoonPhase called');
-
     try {
         // 入力値の取得
         const year = parseInt(document.getElementById('year').value);
         const month = parseInt(document.getElementById('month').value);
         const day = parseInt(document.getElementById('day').value);
-
-        console.log('Input values:', { year, month, day });
 
         // 入力値のバリデーション
         if (!validateDate(year, month, day)) {
@@ -62,7 +55,6 @@ function checkMoonPhase() {
 
         // 月の状態を計算
         const moonState = getMoonState(year, month, day);
-        console.log('月の状態計算結果:', { year, month, day, ...moonState }); // デバッグ用
 
         // 月の描画更新
         const moonSvg = document.getElementById('moonSvg');
@@ -79,7 +71,6 @@ function checkMoonPhase() {
         // 結果セクションの表示
         const resultSection = document.getElementById('moon-result');
         resultSection.classList.remove('hidden');
-        console.log('Result section displayed');
 
         // 結果へスムーズにスクロール
         document.getElementById('moon-result').scrollIntoView({ behavior: 'smooth' });

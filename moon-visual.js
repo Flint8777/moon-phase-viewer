@@ -52,8 +52,6 @@ function buildPath(age, isWaxing = true) {
 }
 
 function updateMoonVisual(svg, age, isWaxing = true) {
-    console.log('updateMoonVisual called:', { age, isWaxing });
-
     if (!svg || !(svg instanceof SVGElement)) {
         console.error('Invalid SVG element:', svg);
         return;
@@ -61,7 +59,6 @@ function updateMoonVisual(svg, age, isWaxing = true) {
 
     const { d } = buildPath(age, isWaxing);
     const R = 240; // circle radius
-    console.log('SVG path data:', d);
 
     // 既存の内容をクリア
     while (svg.firstChild) {
@@ -96,7 +93,6 @@ function updateMoonVisual(svg, age, isWaxing = true) {
         rim.setAttribute('stroke', 'rgba(255,255,255,0.18)');
         rim.setAttribute('stroke-width', '1');
         svg.appendChild(rim);
-        console.log('SVG elements created successfully');
 
         return { phi: (age * 2 * Math.PI) / SYNODIC_MONTH, waxing: isWaxing };
     } catch (error) {

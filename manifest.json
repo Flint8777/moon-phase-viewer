@@ -1,0 +1,16 @@
+{
+  "name": "気仙沼星空観望会 月齢チェッカー",
+  "short_name": "月齢チェッカー",
+  "description": "任意の日付の月齢と月の満ち欠けを確認できるツール",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
+  "icons": [
+    {
+      "src": "./Images/シンボルマーク.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
