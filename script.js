@@ -3,7 +3,6 @@
  * メインスクリプト
  */
 
-// DOMロード完了時の初期化
 document.addEventListener('DOMContentLoaded', function () {
     try {
         if (typeof getMoonState === 'undefined') {
@@ -13,26 +12,32 @@ document.addEventListener('DOMContentLoaded', function () {
             throw new Error('moon-visual.js が読み込まれていません');
         }
 
+        // ロゴ画像読み込み失敗時にフォールバックテキストへ切り替え
+        const logo = document.getElementById('header-logo');
+        if (logo) {
+            logo.addEventListener('error', function () {
+                logo.style.display = 'none';
+                const fallback = logo.nextElementSibling;
+                if (fallback) {
+                    fallback.style.display = 'block';
+                }
+            });
+        }
+
         // 今日の日付をデフォルトに設定
         const today = new Date();
-        const currentYear = today.getFullYear();
-        const currentMonth = today.getMonth() + 1;
-        const currentDay = today.getDate();
+        document.getElementById('year').value = today.getFullYear();
+        document.getElementById('month').value = today.getMonth() + 1;
+        document.getElementById('day').value = today.getDate();
 
-        document.getElementById('year').value = currentYear;
-        document.getElementById('month').value = currentMonth;
-        document.getElementById('day').value = currentDay;
-
-        // 月齢確認ボタンのイベントリスナー
         document.getElementById('check-moon').addEventListener('click', function () {
             checkMoonPhase();
         });
 
-        // 初期表示として今日の月齢を表示
         checkMoonPhase();
     } catch (error) {
         console.error('初期化エラー:', error);
-        alert('アプリケーションの初期化中にエラーが発生しました: ' + error.message);
+        alert('アプリケーションの初期化に失敗しました。ページを再読み込みしてください。');
     }
 });
 
@@ -42,21 +47,17 @@ document.addEventListener('DOMContentLoaded', function () {
  */
 function checkMoonPhase() {
     try {
-        // 入力値の取得
         const year = parseInt(document.getElementById('year').value);
         const month = parseInt(document.getElementById('month').value);
         const day = parseInt(document.getElementById('day').value);
 
-        // 入力値のバリデーション
         if (!validateDate(year, month, day)) {
             alert('有効な日付を入力してください');
             return;
         }
 
-        // 月の状態を計算
         const moonState = getMoonState(year, month, day);
 
-        // 月の描画更新
         const moonSvg = document.getElementById('moonSvg');
         if (!moonSvg) {
             console.error('moonSvg要素が見つかりません');
@@ -64,19 +65,16 @@ function checkMoonPhase() {
         }
         updateMoonVisual(moonSvg, moonState.age, moonState.waxing);
 
-        // 結果表示
         document.getElementById('result-title').textContent = `${year}年${month}月${day}日の月`;
         document.getElementById('moon-age').textContent = `月齢: ${moonState.age.toFixed(1)}日`;
 
-        // 結果セクションの表示
         const resultSection = document.getElementById('moon-result');
         resultSection.classList.remove('hidden');
 
-        // 結果へスムーズにスクロール
         document.getElementById('moon-result').scrollIntoView({ behavior: 'smooth' });
     } catch (error) {
         console.error('checkMoonPhase エラー:', error);
-        alert('月齢の計算中にエラーが発生しました: ' + error.message);
+        alert('月齢の計算中にエラーが発生しました。入力内容をご確認ください。');
     }
 }
 
@@ -98,12 +96,10 @@ function calculateMoonTimes(date, age) {
  * 日付のバリデーション
  */
 function validateDate(year, month, day) {
-    // 数値チェック
     if (isNaN(year) || isNaN(month) || isNaN(day)) {
         return false;
     }
 
-    // 範囲チェック
     if (year < 1900 || year > 2100) {
         return false;
     }
@@ -112,7 +108,6 @@ function validateDate(year, month, day) {
         return false;
     }
 
-    // 各月の最大日数を取得
     const daysInMonth = new Date(year, month, 0).getDate();
     if (day < 1 || day > daysInMonth) {
         return false;

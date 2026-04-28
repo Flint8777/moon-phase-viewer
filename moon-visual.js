@@ -58,19 +58,16 @@ function updateMoonVisual(svg, age, isWaxing = true) {
     }
 
     const { d } = buildPath(age, isWaxing);
-    const R = 240; // circle radius
+    const R = 240;
 
-    // 既存の内容をクリア
     while (svg.firstChild) {
         svg.removeChild(svg.firstChild);
     }
 
     try {
-        // CSS変数から色を取得（フォールバック付き）
         const lightColor = getComputedStyle(document.documentElement).getPropertyValue('--light')?.trim() || '#ffd700';
         const shadowColor = getComputedStyle(document.documentElement).getPropertyValue('--shadow')?.trim() || '#000000';
 
-        // 背景の丸（影）
         const bg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         bg.setAttribute('cx', 0);
         bg.setAttribute('cy', 0);
@@ -78,13 +75,11 @@ function updateMoonVisual(svg, age, isWaxing = true) {
         bg.setAttribute('fill', shadowColor);
         svg.appendChild(bg);
 
-        // 明るい部分
         const lit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         lit.setAttribute('d', d);
         lit.setAttribute('fill', lightColor);
         svg.appendChild(lit);
 
-        // 外枠
         const rim = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         rim.setAttribute('cx', 0);
         rim.setAttribute('cy', 0);
@@ -94,14 +89,9 @@ function updateMoonVisual(svg, age, isWaxing = true) {
         rim.setAttribute('stroke-width', '1');
         svg.appendChild(rim);
 
-        return { phi: (age * 2 * Math.PI) / SYNODIC_MONTH, waxing: isWaxing };
+        return { phi: (age * 2 * Math.PI) / SYNODIC_MONTH_VISUAL, waxing: isWaxing };
     } catch (error) {
         console.error('SVG creation error:', error);
         return null;
     }
 }
-
-// サンプル月相の描画
-document.addEventListener('DOMContentLoaded', () => {
-    // ページ読み込み時は特に何もしない
-});

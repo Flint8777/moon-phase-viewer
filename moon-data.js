@@ -6,8 +6,6 @@
 // 平均朔望月長（日）
 const SYNODIC_MONTH = 29.530588853;
 
-// 定数
-const RAD_TO_DEG = 180 / Math.PI;
 const DEG_TO_RAD = Math.PI / 180;
 
 /**
@@ -106,7 +104,6 @@ function getMoonState(year, month, day) {
     // 日本時間の19時（UTC+9）を基準に
     const date = new Date(Date.UTC(year, month - 1, day, 10, 0)); // JST 19:00 = UTC 10:00
 
-    // 太陽と月の黄経を計算
     const sunLong = getSunLongitude(date);
     const moonLong = getMoonLongitude(date);
 
@@ -114,13 +111,12 @@ function getMoonState(year, month, day) {
     let elongation = (moonLong - sunLong) % (2 * Math.PI);
     if (elongation < 0) elongation += 2 * Math.PI;
 
-    // 照度率を計算
     const illuminated = (1 - Math.cos(elongation)) / 2;
 
-    // 月が満ち欠けしているかの判定（離角が180度未満なら満ちている）
+    // 離角が180度未満なら満ちている
     const waxing = elongation < Math.PI;
 
-    // 月齢を計算（位相角から近似）
+    // 月齢を位相角から近似
     const age = (elongation * SYNODIC_MONTH) / (2 * Math.PI);
 
     return {
