@@ -1,0 +1,32 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ・IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 環境変数・シークレット
+.env
+.env.*
+*.pem
+*.key
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ログ・一時ファイル
+*.log
+tmp/
+temp/
+
+# Claude Code ローカル設定・検証用一時ファイル
+.claude/settings.local.json
+.playwright-mcp/

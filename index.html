@@ -4,14 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="description" content="気仙沼星空観望会 月齢チェッカー - 任意の日付の月齢を確認できます">
     <meta property="og:title" content="気仙沼星空観望会 月齢チェッカー">
     <meta property="og:description" content="任意の日付の月齢とその見え方をチェックできます">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://flint8777.github.io/TEST_KesenNuma-StarryNight/moon-phase/">
-    <meta property="og:image" content="./Images/OGP-image.png">
+    <meta property="og:image" content="https://flint8777.github.io/TEST_KesenNuma-StarryNight/moon-phase/Images/OGP-image.png">
     <link rel="icon" href="./Images/シンボルマーク.png">
-    <link rel="manifest" href="./manifest.json">
     <title>第5回気仙沼星空観望会 - 月齢チェッカー</title>
 
     <!-- Fonts -->
@@ -28,8 +29,7 @@
     <div class="container">
         <div class="header">
             <h1>第5回</h1>
-            <img src="./Images/観望会ロゴタイプ_白.png" alt="気仙沼星空観望会" class="header-logo"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <img src="./Images/観望会ロゴタイプ_白.png" alt="気仙沼星空観望会" class="header-logo" id="header-logo">
             <div class="header-fallback">
                 気仙沼星空観望会
             </div>
