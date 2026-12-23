@@ -25,7 +25,7 @@ function buildPath(age, isWaxing = true) {
         const y = R * Math.sin(t);
         const xr = R * Math.cos(t);  // 右外周 x
         const xl = -xr;              // 左外周 x
-        const xt = R * c * Math.cos(t); // 終端 x
+        const xt = R * (waxing ? c : -c) * Math.cos(t); // 終端 x（欠ける月は左右反転）
         limbR.push([xr, -y]);
         limbL.push([xl, -y]);
         term.push([xt, -y]);
