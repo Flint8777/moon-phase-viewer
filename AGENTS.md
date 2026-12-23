@@ -4,7 +4,7 @@
 
 - 静的サイト（HTML/CSS/JS のみ、ビルド・バックエンド・依存なし）
 - 3つのJSは `<script src>` でロードされグローバル共有（`SYNODIC_MONTH` 等）
-- 配信先: GitHub Pages `https://flint8777.github.io/TEST_KesenNuma-StarryNight/moon-phase/`
+- 配信先: GitHub Pages `https://flint8777.github.io/moon-phase-viewer/`
 
 ## Local Preview
 
